@@ -1,0 +1,32 @@
+{
+  "name": "folio-reconcile-preview",
+  "version": "1.0.0",
+  "description": "Offline BAI2, MT940, ACH/NACHA, and X12 835 statement reconciliation workspace and sideload kit for Google Sheets and Excel.",
+  "license": "MIT",
+  "homepage": "https://bankstatementextractor.com/mac",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/any1tan/folio-reconcile-preview.git"
+  },
+  "bugs": {
+    "url": "https://github.com/any1tan/folio-reconcile-preview/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "keywords": [
+    "bai2",
+    "mt940",
+    "ach",
+    "nacha",
+    "edi-835",
+    "reconciliation",
+    "google-sheets",
+    "excel-addin",
+    "offline"
+  ]
+}

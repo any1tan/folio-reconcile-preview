@@ -1,2 +1,57 @@
-# folio-reconcile-preview
-Offline reconciliation workspace and developer sideload kit for Google Sheets and Excel.
+# Folio Reconcile Preview
+
+[![CI](https://github.com/any1tan/folio-reconcile-preview/actions/workflows/ci.yml/badge.svg)](https://github.com/any1tan/folio-reconcile-preview/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Offline **BAI2, MT940, ACH/NACHA, and X12 835** statement reconciliation workspace and developer sideload kit for **Google Sheets** and **Microsoft Excel**. Checks file controls, transaction totals, and exceptions in integer cents — with zero uploads and zero external API calls.
+
+![Folio Reconcile taskpane workspace](docs/taskpane-desktop.png)
+
+## Quick Start
+
+### 1. Standalone Browser Workspace (Zero Setup)
+
+Download `folio-reconcile-preview-v1.0.0.zip` from [GitHub Releases](https://github.com/any1tan/folio-reconcile-preview/releases/latest) (or clone this repository) and open `taskpane.html` directly in your browser. Click **Load sample** → **Review statement** to inspect **Entries**, **Controls**, and **Exceptions**.
+
+### 2. Google Sheets (Apps Script)
+
+1. Open a Google Sheet → **Extensions → Apps Script**.
+2. Copy `Code.gs`, `appsscript.json`, and `taskpane.html` into the script project.
+3. Reload the sheet to open the Folio sidebar and write `summary` and `entries` into fresh tabs (existing tabs stay untouched).
+
+### 3. Microsoft Excel (Sideload)
+
+Follow the local HTTPS setup in [help.html](help.html) using `serve-office.cjs` and `office-addin-manifest.xml`.
+
+## Format Coverage & Rebuild
+
+See [FORMAT-NOTES.md](FORMAT-NOTES.md) for record types, control checks, and the bundled X12 835 code catalog.
+
+```bash
+npm test      # Verify BAI2, MT940, ACH, and X12 835 parsers
+npm run build # Rebuild standalone taskpane.html from src/
+```
+
+## Free Open-Source Add-in vs Pro Native Mac Apps
+
+| Need | Folio Reconcile Preview (`MIT`) | Pro Native Desktop Apps |
+| --- | --- | --- |
+| Single-paste BAI2 / MT940 / ACH / X12 835 review | Free, local, open source | Included |
+| Workbook sidebar for Google Sheets / Excel | Free (`Code.gs` + Office manifest) | — |
+| Native Mac bank file batch conversion (`OFX` / `MT940` / `BAI2` → QBO & CSV) | Not included | **LedgerLocal (`$39.99`)** — [Overview](https://bankstatementextractor.com/mac) · [Mac App Store](https://apps.apple.com/us/app/ledgerlocal-bank-statements/id6841832311?mt=12) · [Direct DMG](https://bankstatementextractor.com/mac/downloads/LedgerLocal.dmg) |
+| Full X12 835 batch import, PLB review & redacted CSV export | Not included | **ERA835Desk (`$49.99`)** — [Overview](https://era835viewer.com/mac/) · [Mac App Store](https://apps.apple.com/us/app/era835desk-remittance-review/id6841830911?mt=12) · [Direct DMG](https://era835viewer.com/mac/downloads/ERA835Desk.dmg) |
+| Scanned / multi-page PDF bank statement OCR → QBO/Excel | Not included | [bankstatementextractor.com](https://bankstatementextractor.com/) · [Pricing](https://bankstatementextractor.com/pricing) |
+
+## Companion Open-Source Repositories
+
+- [era835-denial-decoder](https://github.com/any1tan/era835-denial-decoder) — Chrome/Edge MV3 extension & CLI for X12 835 CARC/RARC lookup
+- [ledger-paste-qbo](https://github.com/any1tan/ledger-paste-qbo) — Chrome/Edge MV3 extension & CLI for CSV/TSV → QBO/IIF reconciliation
+
+## References
+
+- [Microsoft Office.js Reference](https://learn.microsoft.com/en-us/office/dev/add-ins/develop/referencing-the-javascript-api-for-office-library-from-its-cdn)
+- [Google Apps Script Dialogs & Sidebars](https://developers.google.com/apps-script/guides/dialogs)
+
+## License
+
+[MIT](LICENSE)

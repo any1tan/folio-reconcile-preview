@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer"><title>Folio — Statement review</title>
+<script>if(location.protocol==='https:' && new URLSearchParams(location.search).get('host')==='excel'){const s=document.createElement('script');s.src='https://appsforoffice.microsoft.com/lib/1/hosted/office.js';s.id='office-runtime';document.head.append(s)}</script>
+<style>
+*{box-sizing:border-box} :root{color-scheme:light;--paper:#f8f6ef;--surface:#fffdf6;--ink:#202e29;--soft:#535e55;--line:#c8cabe;--green:#214d3f;--pale:#dce7d8;--rust:#963c24;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace;--serif:Georgia,"Times New Roman",serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Helvetica Neue",Arial,sans-serif}button,textarea,select{font:inherit;color:inherit}button,select,summary,a{touch-action:manipulation}button,select,summary{cursor:pointer}button{min-height:44px;border:1px solid var(--line);background:var(--surface);padding:9px 16px;border-radius:5px;font-weight:600}button:hover:not(:disabled){border-color:var(--green);background:#edf1e7}button:disabled{cursor:default;opacity:.52}button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b7782e;outline-offset:2px}.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:hover:not(:disabled){background:#153e30;color:white}
+header{border-bottom:1px solid var(--line)}.bar,main{width:min(1120px,calc(100% - 96px));margin:auto}.bar{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-size:27px;letter-spacing:-1.1px}.mark{width:27px;height:31px;border:2px solid var(--green);border-radius:2px;display:inline-block;position:relative;background:repeating-linear-gradient(to bottom,transparent 0 5px,var(--green) 5px 7px,transparent 7px 10px);background-size:14px 20px;background-position:center;background-repeat:no-repeat}.mark:after{content:"";position:absolute;left:4px;top:-2px;bottom:-2px;border-left:1px solid var(--green)}.edition,.micro,.state,.linecount{font:11px/1.35 var(--mono);letter-spacing:.025em}.edition{color:var(--soft)}.hero{padding:44px 0 31px;display:flex;align-items:end;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink)}h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);font-weight:400}h1{font-size:clamp(38px,5.3vw,70px);line-height:1.03;letter-spacing:-.055em}.hero p{margin-top:12px;color:var(--soft);max-width:54ch}.state{display:inline-flex;align-items:center;gap:7px;background:var(--pale);color:#234633;padding:7px 10px;border-radius:4px;white-space:nowrap}.state:before{content:"";height:7px;width:7px;border-radius:50%;background:currentColor}.state.review{background:#f4e0d4;color:#863f26}.state.pending{background:#e8e6df;color:var(--soft)}
+.desk{display:grid;grid-template-columns:minmax(0,.79fr) minmax(0,1.21fr);column-gap:38px;padding:25px 0 40px}.source{padding-right:35px;border-right:1px solid var(--line)}h2{font-size:30px;line-height:1.15;letter-spacing:-.045em}.heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:17px}.sample{font:12px var(--mono);color:#566355}.controls{display:flex;gap:8px;margin-bottom:12px}.select{position:relative;flex:1;min-width:0}.select:after{content:"";position:absolute;right:16px;top:17px;width:7px;height:7px;transform:rotate(45deg);border:solid var(--green);border-width:0 1.5px 1.5px 0;pointer-events:none}select{appearance:none;width:100%;min-height:44px;border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:8px 32px 8px 12px;font-weight:600}label.field{display:block;margin-bottom:7px;color:var(--soft);font-size:13px}.sourcebox{background:var(--surface);border:1px solid var(--line);border-radius:5px;overflow:hidden}.sourcebox:focus-within{outline:2px solid var(--green);outline-offset:1px}textarea{display:block;width:100%;background:none;border:0;padding:14px 13px;resize:vertical;min-height:112px;height:205px;font:12px/1.65 var(--mono);tab-size:2;outline:none!important}.sourcefoot{display:flex;justify-content:space-between;border-top:1px solid #e1e0d6;padding:7px 12px;color:var(--soft)}.actions{display:flex;gap:10px;margin:13px 0 7px;align-items:center}.plain{border:0;background:transparent;color:var(--green);text-decoration:underline;text-underline-offset:4px}.help{color:var(--soft);font-size:13px;max-width:56ch}.catalog{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}.catalog summary{min-height:44px;padding:10px 0;color:var(--green)}.catalog input{width:100%;margin:8px 0}.catalog input::file-selector-button{border:1px solid var(--line);padding:8px 12px;border-radius:4px;background:var(--surface)}
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--line)}.tabs button{padding:6px 0;min-height:44px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--soft);font-size:14px;white-space:nowrap}.tabs button[aria-pressed="true"]{color:var(--ink);border-bottom:2px solid var(--green)}.tabs span{margin-left:4px;color:var(--soft);font:11px var(--mono)}.results{min-height:240px}.entry{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr) minmax(65px,.65fr);align-items:center;column-gap:10px;padding:10px 0;border-bottom:1px solid #dddfd4}.entry>div,.cell{min-width:0;overflow-wrap:anywhere}.entry strong{font-size:14px;font-weight:600}.sub{display:block;font:10.5px/1.45 var(--mono);color:var(--soft);margin-top:2px;overflow-wrap:anywhere}.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}.tlabels{color:var(--soft);font:10px var(--mono);letter-spacing:.035em;text-transform:uppercase;min-height:34px;padding:8px 0}.tlabels .num{font-size:10px}.flag{justify-self:end;color:var(--green);font-size:12px}.flag.problem{color:var(--rust)}.flag:before{content:"✓ ";font-weight:bold}.flag.problem:before{content:"! "}.issue{padding:12px 0;border-bottom:1px solid var(--line)}.issue strong{color:var(--rust)}.empty{padding:24px 0;color:var(--soft)}.export{margin-top:15px;display:flex;align-items:center;gap:14px}.export .help{font-size:12px}.statusline{font-size:13px;color:var(--green);margin-top:8px;overflow-wrap:anywhere}.more{margin-top:12px}.privacy{padding:14px 0 30px;border-top:1px solid var(--line);color:var(--soft);font-size:12px}
+@media(max-width:760px){.bar,main{width:calc(100% - 36px)}.bar{height:54px}.brand{font-size:23px}.mark{width:23px;height:27px}.hero{padding:24px 0 18px;display:block}.hero h1{font-size:clamp(35px,8vw,49px)}.hero p{margin-top:8px;font-size:14px}.hero .state{margin-top:12px}.desk{display:block;padding:17px 0 22px}.source{padding:0 0 18px;border:0;border-bottom:1px solid var(--line)}.review{padding-top:18px}.heading{margin-bottom:10px}h2{font-size:26px}textarea{height:105px;min-height:90px}.edition{font-size:10px}.actions{margin:10px 0 5px}.tabs{gap:16px}.export{align-items:start;flex-wrap:wrap}.results{min-height:120px}.entry{grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr) minmax(42px,.4fr)}.state.review{padding-top:7px}.controls{margin-bottom:9px}.help{font-size:12px}}
+@media(max-width:330px){.bar,main{width:calc(100% - 24px)}.tabs{gap:10px}.tabs button{font-size:12px}.tabs span{margin-left:2px}.actions button,.controls button{padding-inline:10px}}
+</style></head><body>
+<header><div class="bar"><div class="brand"><i class="mark" aria-hidden="true"></i>Folio</div><div class="edition" id="edition">Local workspace</div></div></header>
+<main><div class="hero"><div><h1>Statement review</h1><p>Check bank and remittance controls before writing to your workbook.</p></div><span id="state" class="state" role="status"></span></div>
+<div class="desk"><section class="source"><div class="heading"><h2>Source statement</h2><span id="origin" class="sample"></span></div>
+<div class="controls"><div class="select"><select id="format" aria-label="Statement format"><option value="auto">Auto-detect format</option><option>BAI2</option><option>MT940</option><option value="ACH">NACHA ACH</option><option value="835">X12 EDI 835</option></select></div><button id="sample">Load sample</button></div>
+<label class="field" for="input">Statement or remittance text</label><div class="sourcebox"><textarea id="input" wrap="off" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea><div class="sourcefoot micro"><span id="bytes"></span><span>Plain text</span></div></div>
+<div class="actions"><button id="run" class="primary">Review statement</button><button id="clear" class="plain">Clear</button></div>
+<p class="help">Amounts are reconciled in integer cents. Identifiers stay as text.</p>
+<details class="catalog" id="catalog" hidden><summary>835 code catalog</summary><p class="help">Load a licensed CARC/RARC JSON catalog for this session. Unknown codes need review.</p><input aria-label="Load JSON catalog" type="file" id="catalog-file" accept="application/json,.json"><button class="plain" id="catalog-reset">Use built-in codes</button><p id="catalog-status" class="statusline" role="status"></p></details>
+</section><section class="review"><div class="heading"><h2>Review ledger</h2><span id="detected" class="micro"></span></div>
+<div class="tabs" aria-label="Review sections"><button id="entries" aria-pressed="true">Entries <span></span></button><button id="controls" aria-pressed="false">Controls <span></span></button><button id="exceptions" aria-pressed="false">Exceptions <span></span></button></div>
+<div class="results" id="results"></div><div class="export"><button id="export"></button><p class="help" id="export-help"></p></div><p id="message" class="statusline" role="status"></p>
+</section></div>
+<p class="privacy">Parsing takes place in this pane. Workbook export includes the summary and entry rows.</p></main>
+<script>
+/* Local remittance arithmetic. Amounts in exported rows are integer cents.
+ * X12's public code-status pages identify dates for the small example vocabulary.
+ * https://x12.org/codes/claim-adjustment-reason-codes
+ * https://x12.org/codes/remittance-advice-remark-codes
+ * Import an organization's own dated code catalog to extend offline coverage.
+ */
+(function (root, build) {
+  const library = build();
+  if (typeof module === 'object' && module.exports) module.exports = library;
+  else root.Reconcile835 = library;
+})(globalThis, function () {
+  'use strict';
+  const examples = { asOf: '20261201', CARC: {}, RARC: {} };
+  for (const id of ['1', '2', '3', '16', '18', '45', '50', '96', '97', 'A1']) {
+    examples.CARC[id] = { from: '19950101' };
+  }
+  examples.CARC['17'] = { from: '19950101', to: '20090701' };
+  for (const id of ['M15', 'MA01']) examples.RARC[id] = { from: '19970101' };
+  examples.RARC.MA03 = { from: '19970101', to: '20061001' };
+  examples.RARC.N30 = { from: '20000101' };
+  for (const id of ['16', '96', 'A1']) examples.CARC[id].requiresRemark = true;
+  for (const id of ['N30', 'M15']) examples.RARC[id].supplemental = true;
+  examples.RARC.MA01.supplemental = false;
+  let catalog = examples;
+  const codeShape = { CARC: /^[A-Z0-9]{1,5}$/, RARC: /^[A-Z]{1,3}[0-9]{1,4}$/ };
+  function calendarDate(value) {
+    if (typeof value !== 'string' || !/^\d{8}$/.test(value)) return false;
+    const iso = value.slice(0, 4) + '-' + value.slice(4, 6) + '-' + value.slice(6);
+    const date = new Date(iso + 'T00:00:00Z');
+    return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === iso;
+  }
+
+  // An optional local catalog replaces the sample vocabulary for this session.
+  // Input: {asOf:'YYYYMMDD', CARC:{'45':{from:'YYYYMMDD',to:''}}, RARC:{...}}.
+  // A stop date is the first inactive day. No source descriptions are required.
+  function setCodeCatalog(data) {
+    if (data === null) { catalog = examples; return; }
+    if (!data || !calendarDate(data.asOf)) throw Error('Use an eight-digit catalog date.');
+    const next = { asOf: data.asOf };
+    for (const kind of ['CARC', 'RARC']) {
+      if (!data[kind] || typeof data[kind] !== 'object' || Array.isArray(data[kind]))
+        throw Error('The catalog needs separate CARC and RARC objects.');
+      next[kind] = Object.create(null);
+      for (const [id, term] of Object.entries(data[kind])) {
+        if (!codeShape[kind].test(id) || !term || !calendarDate(term.from) ||
+            (term.to && (!calendarDate(term.to) || term.from >= term.to))) {
+          throw Error('Check the code spelling and effective dates in the local catalog.');
+        }
+        const flag = kind === 'RARC' ? 'supplemental' : 'requiresRemark';
+        if (term[flag] !== undefined && typeof term[flag] !== 'boolean')
+          throw Error('The optional remark classification must be true or false.');
+        next[kind][id] = { from: term.from, to: term.to || '', [flag]: term[flag] };
+      }
+    }
+    catalog = next;
+  }
+
+  // ISA is 105 characters before the terminator, including its component separator.
+  function* segments(input) {
+    const source = String(input).replace(/^\uFEFF/, '');
+    let index = 0, element = '*', end = null;
+    while (index < source.length) {
+      while (index < source.length && /[\t\r\n ]/.test(source[index])) index++;
+      if (index >= source.length) return;
+      if (source.startsWith('ISA', index)) {
+        const isa = source.slice(index, index + 106);
+        element = isa[3]; end = isa[105];
+        const needed = [3, 6, 17, 20, 31, 34, 50, 53, 69, 76, 81, 83, 89, 99, 101, 103];
+        if (isa.length !== 106 || needed.some(i => isa[i] !== element) || /[\w\s]/.test(element) ||
+            !end || end === element || end === isa[104] || /[A-Za-z0-9]/.test(end)) {
+          throw Error('Check the fixed-width ISA and its separators.');
+        }
+      } else if (!end) {
+        const initial = /^[A-Z][A-Z0-9]{1,2}([^\w\s])/.exec(source.slice(index, index + 5));
+        if (!initial) throw Error('The first remittance segment needs an element separator.');
+        element = initial[1];
+        end = source.includes('~', index) ? '~' : /\n/.test(source) ? '\n' : /\r/.test(source) ? '\r' : '~';
+      }
+      let finish = source.indexOf(end, index);
+      if (finish === -1) finish = source.length;
+      const raw = source.slice(index, finish).trim();
+      index = finish + 1;
+      if (!raw || /[\r\n]/.test(raw)) throw Error('Check the remittance segment separators.');
+      const fields = raw.split(element);
+      if (!/^[A-Z][A-Z0-9]{1,2}$/.test(fields[0]) || fields.length < 2) throw Error('A remittance segment is incomplete.');
+      yield fields;
+      if (fields[0] === 'IEA') end = null;
+    }
+  }
+
+  function parse835(text, api) {
+    const result = api.create('835');
+    const issue = (code, scope, message) => api.issue(result, code, scope, message);
+    const check = (scope, name, expected, observed, unit = 'cents') =>
+      api.check(result, scope, name, expected, observed, unit);
+    let interchange = null, group = null, batch = null, total = 0;
+    let groupIds = new Set();
+    const traces = new Set();
+    const knownOther = new Set('BPR TRN N1 N3 N4 PER REF DTM LX TS3 TS2 NM1 AMT QTY RDM'.split(' '));
+    function formatCount(scope, label, expected, value) {
+      if (!/^\d{1,10}$/.test(value || '')) return issue('CONTROL_COUNT', scope, 'A trailer is missing a valid count.');
+      check(scope, label, expected, Number(value), 'count');
+    }
+    function finishBatch(ending) {
+      if (!batch) return;
+      const scope = 'Set ' + batch.number + (batch.id ? ' · ' + batch.id : '');
+      if (!batch.id || !ending) issue('INCOMPLETE_SET', scope, 'Include the ST and SE boundaries to verify this set.');
+      if (ending) {
+        if (ending[2] !== batch.id) issue('SET_CONTROL', scope, 'ST02 and SE02 do not match.');
+        formatCount(scope, 'Segment count', batch.body.length + 2, ending[1]);
+      }
+      const payers = batch.body.filter(s => s[0] === 'N1' && s[1] === 'PR');
+      const payer = payers[0] && (payers[0][2] || payers[0][4]);
+      const name = (payer || 'Payer unspecified') + ' / ' + scope;
+      if (!payer || payers.length !== 1) issue('PAYER', name, 'Each set needs one identifiable payer (N1 PR).');
+      const bprs = batch.body.filter(s => s[0] === 'BPR');
+      const bpr = bprs[0] || [];
+      if (bprs.length !== 1) issue('PAYMENT_HEADER', name, 'Each payment needs one BPR header.');
+      const transactionDate = bpr[16];
+      const trace = batch.body.find(s => s[0] === 'TRN');
+      if (trace && trace[2]) {
+        const key = JSON.stringify([payer, trace[3] || '', trace[2]]);
+        if (traces.has(key)) issue('DUPLICATE_TRACE', name, 'The payer and payment trace repeat in this input.');
+        traces.add(key);
+      }
+
+      let claim = null, line = null, claimed = 0, providerAdj = 0, hasDetail = false, countClaims = 0;
+      let recordingProviders = false, orphanServices = 0;
+      function amount(value) {
+        if (typeof value !== 'string' || !/^-?(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/.test(value)) {
+          throw Error('A monetary element is missing or has more than two decimal places.');
+        }
+        return api.decimal(value);
+      }
+      function validateCode(kind, id, scope) {
+        const term = Object.prototype.hasOwnProperty.call(catalog[kind], id) && catalog[kind][id];
+        let message = '';
+        if (!codeShape[kind].test(id || '')) message = 'The ' + kind + ' identifier has an invalid format.';
+        else if (!term) message = kind + ' ' + id + ' needs verification in a dated local catalog.';
+        else if (!calendarDate(transactionDate)) message = 'Include a valid BPR16 date to verify ' + kind + ' ' + id + '.';
+        else if (transactionDate < term.from || (term.to && transactionDate >= term.to)) message = kind + ' ' + id + ' is outside its effective dates.';
+        else if (transactionDate > catalog.asOf) message = 'Use a catalog covering this payment date for ' + kind + ' ' + id + '.';
+        if (message) issue(kind + '_REVIEW', scope, message);
+        return !message;
+      }
+      function closeLine() {
+        if (!line) return;
+        check(line.scope, 'Service payment', api.add(line.charge, -line.adjustment), line.paid);
+        if (line.needsRemark && !line.hasRemark) issue('REMARK_REQUIRED', line.scope, 'Verify a supplemental remark for this service adjustment.');
+        line = null;
+      }
+      function closeClaim() {
+        closeLine();
+        if (!claim) return;
+        check(claim.scope, 'Claim payment', api.add(claim.charge, -claim.adjustment), claim.paid);
+        if (claim.lines) check(claim.scope, 'Submitted service charges', claim.charge, claim.services);
+        if (claim.status !== '22' && (claim.patient !== null || claim.responsibility > 0)) {
+          check(claim.scope, 'Patient responsibility', claim.patient || 0, claim.responsibility);
+        }
+        if (claim.needsRemark && !claim.hasRemark) issue('REMARK_REQUIRED', claim.scope, 'Verify a supplemental remark for this claim adjustment.');
+        claim = null;
+      }
+      function readRemark(target, id, qualifier) {
+        const isRarc = qualifier === 'HE';
+        const audit = isRarc ? validateCode('RARC', id, target.scope) : false;
+        if (!isRarc) issue('OTHER_CODE_LIST', target.scope, 'Verify the non-RARC remark against its own code list.');
+        if (isRarc && audit && catalog.RARC[id].supplemental === true) target.hasRemark = true;
+        api.row(result, target.scope, isRarc ? 'RARC' : 'Remark', id || '', 'Payment remark', '', audit ? '' : 'Review');
+      }
+      try {
+        const declared = bpr.length ? amount(bpr[2]) : null;
+        if (declared !== null) {
+          if (declared < 0 || !['C', 'D'].includes(bpr[3])) issue('PAYMENT_SIGN', name, 'Check the BPR amount and credit/debit indicator.');
+          if (!calendarDate(transactionDate)) issue('PAYMENT_DATE', name, 'BPR16 must contain a valid payment date.');
+          for (const qualifier of [6, 12]) {
+            if (bpr[qualifier] !== '01') continue;
+            const aba = bpr[qualifier + 1] || '';
+            const sum = [...aba].reduce((n, digit, i) => n + Number(digit) * [3, 7, 1][i % 3], 0);
+            if (!/^\d{9}$/.test(aba) || !Number(aba) || sum % 10 !== 0)
+              issue('ABA', name, 'A BPR routing identifier failed its ABA check.');
+          }
+          api.row(result, name, 'Payment', trace && trace[2] || '', 'BPR payment', declared);
+        }
+        for (const s of batch.body) {
+          const id = s[0];
+          if (id === 'CLP') {
+            closeClaim();
+            if (recordingProviders) issue('LOOP_ORDER', name, 'A claim follows provider-level adjustments.');
+            hasDetail = true; countClaims++;
+            const paid = amount(s[4]);
+            const claimScope = name + ' / claim ' + countClaims;
+            claim = { scope: claimScope, id: s[1], status: s[2], charge: amount(s[3]), paid,
+              patient: s[5] ? amount(s[5]) : null, responsibility: 0, adjustment: 0, lines: 0, services: 0 };
+            if (!s[1] || !s[2]) issue('CLAIM_ID', claim.scope, 'The claim reference and status are required.');
+            claimed = api.add(claimed, paid);
+            api.row(result, claim.scope, 'Claim', s[1] || '', 'CLP payment', paid);
+          } else if (id === 'SVC') {
+            closeLine();
+            const serviceScope = claim ? claim.scope + ' / service ' + (++claim.lines) : name + ' / service ' + (++orphanServices);
+            if (!claim) issue('ORPHAN_SERVICE', serviceScope, 'Include the preceding claim for this service.');
+            line = {scope: serviceScope, charge: amount(s[2]), paid: amount(s[3]), adjustment: 0};
+            if (claim) claim.services = api.add(claim.services, line.charge);
+            if (!s[1]) issue('SERVICE_ID', line.scope, 'SVC01 needs a service identifier.');
+            api.row(result, line.scope, 'Service', s[1] || '', 'SVC payment', line.paid);
+          } else if (id === 'CAS') {
+            const target = line || claim || { scope: name };
+            if (!claim && !line) issue('ORPHAN_CAS', name, 'Include the preceding claim or service for this adjustment.');
+            if (!['CO', 'OA', 'PR', 'PI'].includes(s[1])) issue('CAS_GROUP', target.scope, 'Check the adjustment group for this 5010 payment.');
+            if (s.length < 4 || s.length > 20) issue('CAS_FIELDS', target.scope, 'A CAS segment carries one to six adjustments.');
+            for (let i = 2; i < s.length; i += 3) {
+              const value = amount(s[i + 1]);
+              const valid = validateCode('CARC', s[i], target.scope);
+              if (valid && catalog.CARC[s[i]].requiresRemark) target.needsRemark = true;
+              if (claim) claim.adjustment = api.add(claim.adjustment, value);
+              if (line) line.adjustment = api.add(line.adjustment, value);
+              if (claim && s[1] === 'PR') claim.responsibility = api.add(claim.responsibility, value);
+              api.row(result, target.scope, 'Adjustment', (s[1] || '') + '-' + (s[i] || ''), 'CAS reduction', value, valid ? '' : 'Review');
+            }
+          } else if (id === 'PLB') {
+            closeClaim(); recordingProviders = true; hasDetail = true;
+            if (s.length < 5 || s.length > 15 || !s[1] || !calendarDate(s[2])) issue('PLB_FIELDS', name, 'Check the provider, fiscal date and adjustment pairs in PLB.');
+            for (let i = 3; i < s.length; i += 2) {
+              const value = amount(s[i + 1]);
+              if (!s[i]) issue('PLB_REASON', name, 'PLB needs an adjustment identifier next to each amount.');
+              providerAdj = api.add(providerAdj, value);
+              api.row(result, name, 'Provider adjustment', s[i] || '', 'PLB reduction', value);
+            }
+          } else if (id === 'LQ') {
+            if (line) readRemark(line, s[2], s[1]);
+            else issue('ORPHAN_REMARK', name, 'LQ needs a preceding service in this claim.');
+          } else if (id === 'MOA' || id === 'MIA') {
+            if (!claim || line) { issue('ORPHAN_REMARK', name, 'This remark belongs inside the claim before any service lines.'); continue; }
+            const positions = id === 'MOA' ? [3,4,5,6,7] : [5,20,21,22,23];
+            for (const pos of positions) if (s[pos]) readRemark(claim, s[pos], 'HE');
+          } else if (id === 'CUR') {
+            if (s[2] !== 'USD') issue('CURRENCY', name, 'This worksheet uses USD cents. Review the currency segment.');
+          } else if (id === 'LX') {
+            closeClaim();
+          } else if (!knownOther.has(id)) {
+            issue('UNKNOWN_SEGMENT', name, 'An unrecognized segment needs review.');
+          }
+        }
+        closeClaim();
+        if (declared !== null && hasDetail) check(name, 'Remittance payment', api.add(claimed, -providerAdj), declared);
+        if (!hasDetail) issue('MISSING_DETAIL', name, 'Include claim or provider adjustments to verify the payment.');
+      } catch (error) {
+        issue('INVALID_AMOUNT', name, 'Check amount precision, missing fields and the supported integer range.');
+      }
+      batch = null;
+    }
+    try {
+      for (const s of segments(text)) {
+        const id = s[0];
+        if (id === 'ISA') {
+          finishBatch(null);
+          if (interchange || group) issue('INTERCHANGE_ORDER', 'Envelope', 'A preceding interchange or group is incomplete.');
+          interchange = { id: s[13], groups: 0 }; group = null;
+        } else if (id === 'GS') {
+          finishBatch(null);
+          if (group) issue('GROUP_ORDER', 'Envelope', 'A preceding group is incomplete.');
+          if (s[1] !== 'HP') issue('GROUP_TYPE', 'Envelope', 'Use an HP remittance functional group.');
+          group = { id: s[6], sets: 0 }; groupIds = new Set();
+          if (interchange) interchange.groups++;
+        } else if (id === 'ST') {
+          finishBatch(null);
+          if (interchange && !group) issue('GROUP_MISSING', 'Envelope', 'No functional group surrounds this set.');
+          if (s[1] !== '835' || !s[2]) issue('SET_TYPE', 'Envelope', 'Each ST must identify an 835 and a control number.');
+          if (group) {
+            if (groupIds.has(s[2])) issue('DUPLICATE_SET', 'Envelope', 'A transaction control number repeats in the group.');
+            groupIds.add(s[2]); group.sets++;
+          }
+          batch = { id: s[2], body: [], number: ++total };
+        } else if (id === 'SE') {
+          if (!batch) issue('UNEXPECTED_SE', 'Envelope', 'A transaction trailer has no opening set.');
+          else finishBatch(s);
+        } else if (id === 'GE') {
+          finishBatch(null);
+          if (!group || group.id !== s[2]) issue('GROUP_CONTROL', 'Envelope', 'GS06 and GE02 do not match.');
+          if (group) formatCount('Envelope', 'Transaction set count', group.sets, s[1]);
+          group = null;
+        } else if (id === 'IEA') {
+          finishBatch(null);
+          if (group) issue('MISSING_GE', 'Envelope', 'The functional group has no trailer.');
+          if (!interchange || interchange.id !== s[2]) issue('INTERCHANGE_CONTROL', 'Envelope', 'ISA13 and IEA02 do not match.');
+          if (interchange) formatCount('Envelope', 'Functional group count', interchange.groups, s[1]);
+          interchange = null; group = null;
+        } else {
+          if (id === 'BPR' && batch && !batch.id && batch.body.some(s => s[0] === 'BPR')) finishBatch(null);
+          if (!batch) batch = { id: '', body: [], number: ++total };
+          batch.body.push(s);
+        }
+      }
+      finishBatch(null);
+    } catch (error) { issue('INPUT_STRUCTURE', 'Envelope', error.message); }
+    if (group || interchange) issue('INCOMPLETE_ENVELOPE', 'Envelope', 'An interchange or functional group trailer is missing.');
+    if (!total) issue('MISSING_SET', 'Envelope', 'Paste at least one 835 payment or a claim excerpt.');
+    return result;
+  }
+  return { parse835, setCodeCatalog };
+});
+
+</script>
+<script>
+/* Fictional remittance, without member names, policy numbers or bank details. */
+(function (root, build) {
+  const text = build();
+  if (typeof module === 'object' && module.exports) module.exports = text;
+  else root.ReconcileSample835 = text;
+})(globalThis, function () {
+  function payment(control, payer, paid, claim, charge, allowance, extra) {
+    const bpr = ['BPR', 'I', paid, 'C', 'CHK', ...Array(11).fill(''), '20261130'];
+    const segments = [
+      'ST*835*' + control, bpr.join('*'), 'TRN*1*TRACE' + control + '*1234567890',
+      'N1*PR*' + payer, 'N1*PE*Example Billing Office', 'LX*1',
+      'CLP*' + claim + '*1*' + charge + '*' + allowance + '**CI*' + claim + 'A',
+      'SVC*HC:99213*' + charge + '*' + allowance, ...extra
+    ];
+    segments.push('SE*' + (segments.length + 1) + '*' + control);
+    return segments.join('~\n') + '~';
+  }
+  return [
+    payment('0101', 'Alder Health', '236.25', 'EX101', '315.75', '241.25',
+      ['CAS*CO*45*74.50', 'PLB*EXAMPLE*20261231*WO:ADJ8*5']),
+    payment('0102', 'Birch Health', '105.80', 'EX102', '147.80', '105.80',
+      ['CAS*CO*96*42', 'LQ*HE*N30'])
+  ].join('\n');
+});
+
+</script>
+<script>
+// Works with Node, Apps Script HTML service and an Office task pane.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory(() => require('./edi835.js'));
+  } else {
+    root.ReconcileCore = factory(() => root.Reconcile835);
+  }
+})(globalThis, function (get835) {
+  'use strict';
+
+  function create(format) {
+    return {
+      format, balanced: true, issues: [],
+      summary: [['Scope', 'Check', 'Expected', 'Observed', 'Delta', 'Unit', 'Status']],
+      rows: [['Scope', 'Type', 'Reference', 'Description', 'Amount (cents)', 'Audit']]
+    };
+  }
+  function issue(out, code, scope, message, deltaCents) {
+    out.balanced = false;
+    const item = {code, scope, message};
+    if (deltaCents !== undefined) item.deltaCents = deltaCents;
+    out.issues.push(item);
+  }
+  function requireField(ok, message) {
+    if (!ok) throw new Error(message);
+  }
+  function exact(n) {
+    requireField(Number.isSafeInteger(n), 'A value exceeds the exact integer range of a spreadsheet.');
+    return n || 0;
+  }
+  function integer(value, signed = false) {
+    requireField(typeof value === 'string' && (signed ? /^[+-]?\d+$/ : /^\d+$/).test(value), 'An integer control or amount is missing or malformed.');
+    return exact(Number(value));
+  }
+  function add(a, b) {
+    return exact(exact(a) + exact(b));
+  }
+  function decimal(value) {
+    const m = /^([+-]?)(\d*)(?:\.(\d{0,2}))?$/.exec(value);
+    requireField(m && (m[2] || m[3]), 'A decimal amount is missing or has a fraction smaller than one cent.');
+    return integer(m[1] + (m[2] || '0') + (m[3] || '').padEnd(2, '0'), true);
+  }
+  function check(out, scope, label, expected, observed, unit = 'cents') {
+    const diff = add(observed, -expected);
+    out.summary.push([scope, label, expected, observed, diff, unit, diff === 0 ? 'Pass' : 'Review']);
+    if (diff) issue(out, 'DIFFERENCE', scope, label, unit === 'cents' ? diff : undefined);
+  }
+  function row(out, scope, type, reference, description, amount, audit = '') {
+    if (amount !== '') exact(amount);
+    out.rows.push([scope, type, reference, description, amount, audit]);
+  }
+  function finish(out) {
+    const scopes = new Set();
+    const listed = new Set(out.summary.filter(r => r[6] === 'Review').map(r => JSON.stringify(r.slice(0, 2))));
+    for (const item of out.issues) {
+      scopes.add(item.scope);
+      const key = JSON.stringify([item.scope, item.message]);
+      if (!listed.has(key)) {
+        out.summary.push([item.scope, item.message, '', '', item.deltaCents ?? '', item.deltaCents === undefined ? '' : 'cents', 'Review']);
+        listed.add(key);
+      }
+    }
+    for (const r of out.rows.slice(1)) {
+      if (!r[5]) {
+        const group = r[0].split(' · ')[0];
+        r[5] = scopes.has('File') || scopes.has(r[0]) || scopes.has(group) ? 'Review' : 'Pass';
+      }
+    }
+    out.balanced = out.issues.length === 0;
+    return out;
+  }
+
+  // ISO 4217 List One, dated 2026-09-17. Offline numeric minor units only.
+  const scaleByCurrency = new Map();
+  const currencyGroups = {
+    0:'BIF CLP DJF GNF ISK JPY KMF KRW PYG RWF UGX UYI VND VUV XAF XOF XPF',
+    2:'AED AFN ALL AMD AOA ARS AUD AWG AZN BAM BBD BDT BMD BND BOB BOV BRL BSD BTN BWP BYN BZD CAD CDF CHE CHF CHW CNY COP COU CRC CUP CVE CZK DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP GEL GHS GIP GMD GTQ GYD HKD HNL HTG HUF IDR ILS INR IRR JMD KES KGS KHR KPW KYD KZT LAK LBP LKR LRD LSL MAD MDL MGA MKD MMK MNT MOP MRU MUR MVR MWK MXN MXV MYR MZN NAD NGN NIO NOK NPR NZD PAB PEN PGK PHP PKR PLN QAR RON RSD RUB SAR SBD SCR SDG SEK SGD SHP SLE SOS SRD SSP STN SVC SYP SZL THB TJS TMT TOP TRY TTD TWD TZS UAH USD USN UYU UZS VED VES WST XAD XCD XCG YER ZAR ZMW ZWG',
+    3:'BHD IQD JOD KWD LYD OMR TND',
+    4:'CLF UYW'
+  };
+  for (const [scale,codes] of Object.entries(currencyGroups)) {
+    for (const code of codes.split(' ')) scaleByCurrency.set(code, Number(scale));
+  }
+  function scaleFor(currency) {
+    requireField(scaleByCurrency.has(currency),'This currency has no verified numeric minor unit in the offline ISO list.');
+    return scaleByCurrency.get(currency);
+  }
+  function asCents(raw,scale) {
+    if (scale <= 2) return exact(raw * 10 ** (2 - scale));
+    const divisor = 10 ** (scale - 2);
+    requireField(raw % divisor === 0,'A bank amount falls between whole cents. Check the source currency and precision.');
+    return raw / divisor;
+  }
+  function mtCents(value,currency) {
+    const [,whole,fraction] = /^(\d+),(\d*)$/.exec(value);
+    const significant = fraction.replace(/0+$/,'');
+    requireField(significant.length <= scaleFor(currency), 'A statement amount exceeds the currency minor unit.');
+    return decimal(whole + '.' + significant);
+  }
+  function validDate(value) {
+    const month = Number(value.slice(2,4)), day = Number(value.slice(4));
+    const year = Number(value.slice(0,2));
+    const stamp = new Date(Date.UTC(year < 70 ? 2000+year : 1900+year,month-1,day));
+    requireField(stamp.getUTCMonth()+1 === month && stamp.getUTCDate() === day,'An MT940 date does not exist on the calendar.');
+    return stamp.getTime();
+  }
+  function parseMT(text, out) {
+    // Accept the plain text block and SWIFT FIN envelopes.
+    const data = text.replace(/\{[123]:[^\n]*?\}(?=\{|\s*$)/g, '').replace(/\{4:\s*/g, '')
+      .replace(/-\}(?:\{5:[^\n]*\})?/g, '');
+    const statements = [];
+    let st, last, narrative;
+    function start() {
+      st = {account:'', number:'', reference:'', movements:0, entries:[], currency:'', open:null, close:null};
+      last = null;
+      statements.push(st);
+    }
+    for (const raw of data.split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line || line === '$') continue;
+      const tag = /^:(\d{2}[A-Z]?):(.*)$/.exec(line);
+      if (!tag) {
+        requireField(last && narrative, 'An MT940 continuation has no preceding transaction narrative.');
+        last.description += ' ' + line;
+        continue;
+      }
+      const [, field, value] = tag;
+      narrative = false;
+      if (field === '20') {
+        start();
+        requireField(value, 'Empty MT940 transaction reference.');
+        st.reference = value;
+        continue;
+      }
+      requireField(st, 'Expected an MT940 transaction reference (field 20).');
+      if (field === '25' || field === '28C' || field === '28') {
+        const property = field === '25' ? 'account' : 'number';
+        requireField(value && !st[property], 'Empty or repeated account or statement identifier.');
+        st[property] = value;
+      } else if (/^(60|62)[FM]$/.test(field)) {
+        const m = /^([CD])(\d{6})([A-Z]{3})(\d+,\d*)$/.exec(value);
+        requireField(m, 'A statement balance must include its sign, date, currency and amount.');
+        const opening = field.startsWith('60');
+        requireField(opening ? st.open === null && st.close === null : st.open !== null && st.close === null, 'Opening or closing balances are out of sequence.');
+        const amount = mtCents(m[4],m[3]) * (m[1] === 'D' ? -1 : 1);
+        st[opening ? 'openDate' : 'closeDate'] = validDate(m[2]);
+        if (opening) {
+          st.currency = m[3];
+          st.open = amount;
+        } else {
+          requireField(st.currency === m[3], 'The opening and closing currencies differ.');
+          st.close = amount;
+        }
+        st[opening ? 'openTag' : 'closeTag'] = field;
+      } else if (field === '61') {
+        requireField(st.open !== null && st.close === null, 'An MT940 movement falls outside the opening and closing balances.');
+        const m = /^(\d{6})(\d{4})?(RC|RD|D|C)([A-Z])?(\d+,\d*)([A-Z][A-Z0-9]{3})(.+)$/.exec(value);
+        requireField(m, 'An MT940 movement has an invalid amount, sign, or reference.');
+        validDate(m[1]);
+        const amount = mtCents(m[5],st.currency) * (['D','RC'].includes(m[3]) ? -1 : 1);
+        st.movements = add(st.movements, amount);
+        last = {amount, code:m[6], ref:m[7], description:''};
+        st.entries.push(last);
+        narrative = true;
+      } else if (field === '86') {
+        if (last && st.close === null) {
+          last.description += (last.description ? ' ' : '') + value;
+          narrative = true;
+        }
+      } else {
+        requireField(['21','13D','34F','64','65','90C','90D'].includes(field), 'An unrecognized MT940 tag needs review.');
+        if (/^90[CD]$/.test(field)) {
+          const m = /^(\d+)([A-Z]{3})(\d+,\d*)$/.exec(value);
+          requireField(m && m[2] === st.currency, 'Invalid MT940 movement control or currency.');
+          const credit = field === '90C';
+          const entries = st.entries.filter(e => credit ? e.amount > 0 : e.amount < 0);
+          const scope = st.account + ' · ' + st.number + ' · ' + st.currency;
+          check(out,scope,field + ' movement count', integer(m[1]),entries.length,'count');
+          check(out,scope,field + ' movement total', mtCents(m[3],m[2]),entries.reduce((n,e) => add(n,Math.abs(e.amount)),0));
+        }
+      }
+    }
+    requireField(statements.length, 'No MT940 statement was found.');
+    const previous = new Map(), seenStatements = new Set();
+    for (const s of statements) {
+      requireField(s.account && s.number && s.open !== null && s.close !== null, 'An MT940 statement needs account, statement number, opening and closing balances.');
+      const scope = s.account + ' · ' + s.number + ' · ' + s.currency;
+      check(out,scope,'Closing ledger',s.close,add(s.open,s.movements));
+      requireField(s.openDate <= s.closeDate && /^\d{1,5}(?:\/\d{1,5})?$/.test(s.number),'Statement dates or the statement sequence number are invalid.');
+      const duplicate = JSON.stringify([s.account,s.currency,s.number,s.openDate,s.closeDate]);
+      if (seenStatements.has(duplicate)) issue(out,'DUPLICATE_STATEMENT',scope,'The same dated statement and page appear twice.');
+      seenStatements.add(duplicate);
+      const prev = previous.get(s.account + '|' + s.currency);
+      const [number,page] = s.number.split('/').map(Number);
+      if (s.openTag === '60M' && (!prev || prev.closeTag !== '62M'))
+        issue(out,'PAGE_GAP',scope,'Earlier pages are needed to verify this intermediate opening.');
+      if (prev && prev.closeTag === '62M' && s.openTag !== '60M')
+        issue(out,'PAGE_GAP',prev.account + ' · ' + prev.number + ' · ' + prev.currency,'The next page of this statement is missing.');
+      if (prev) {
+        const [lastNumber,lastPage] = prev.number.split('/').map(Number);
+        if (s.openTag === '60M' && prev.closeTag === '62M') {
+          if (number !== lastNumber || page !== lastPage+1) issue(out,'PAGE_GAP',scope,'An intermediate statement page is out of order or missing.');
+          check(out,scope,'Carried balance',prev.close,s.open);
+        } else if (s.openTag === '60F' && prev.closeTag === '62F' && number === lastNumber+1 && s.openDate >= prev.closeDate) {
+          check(out,scope,'Carried balance',prev.close,s.open);
+        }
+      }
+      previous.set(s.account + '|' + s.currency,s);
+      for (const e of s.entries) row(out,scope,e.code,e.ref,e.description || 'Statement movement',e.amount);
+    }
+    for (const last of previous.values()) {
+      if (last.closeTag === '62M') issue(out,'PAGE_GAP',last.account + ' · ' + last.number + ' · ' + last.currency,
+        'The final page is needed to verify this intermediate closing.');
+    }
+  }
+
+  // Number of fields occupied by the funds type, counting the type itself.
+  function fundsWidth(f, i) {
+    switch (f[i] || '') {
+      case '': case '0': case '1': case '2': case 'Z': return 1;
+      case 'V': return 3;
+      case 'S': return 4;
+      case 'D': return 2 + 2 * integer(f[i+1]);
+      default: throw new Error('An unfamiliar BAI2 funds type needs review.');
+    }
+  }
+  function parseBAI(text, out) {
+    const lines = text.trim().split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    const file = {groups:0, control:0, closed:false, currencies:new Set()};
+    let group, acct, previous, detail;
+    function status(fields) {
+      for (let i = 0; i < fields.length;) {
+        // A physical record may end with a comma after its last complete tuple.
+        if (fields[i] === '') { i++; continue; }
+        const type = fields[i], raw = fields[i + 1];
+        requireField(/^\d{3}$/.test(type), 'A BAI2 status group has an invalid type.');
+        requireField(raw !== undefined, 'A BAI2 summary type is missing its amount field.');
+        if (raw !== '') {
+          const amount = integer(raw,true);
+          asCents(amount,acct.scale);
+          acct.control = add(acct.control,amount);
+          if (['010','015','100','400'].includes(type)) {
+            requireField(!(type in acct.status), 'A ledger or total appears twice in one BAI2 account.');
+            acct.status[type] = amount;
+            if (['100','400'].includes(type) && fields[i+2]) acct.itemCounts[type] = integer(fields[i+2]);
+          }
+        }
+        const width = fundsWidth(fields,i+3);
+        requireField(width === 1 || i+3+width <= fields.length,'A BAI2 funds distribution is incomplete.');
+        i += 3 + width;
+      }
+    }
+    function monetary(scope,label,expected,observed,scale) {
+      check(out,scope,label,asCents(expected,scale),asCents(observed,scale));
+    }
+    function trailerControl(container,scope,label,declared) {
+      if (container.currencies.size === 1) {
+        const [currency] = container.currencies;
+        monetary(scope,label,declared,container.control,scaleFor(currency));
+      } else {
+        // A mixed-currency trailer sums native numeric fields as a control hash.
+        check(out,scope,label,declared,container.control,'hash');
+      }
+    }
+    for (let i = 0; i < lines.length; i++) {
+      const raw = lines[i];
+      const f = raw.replace(/\/$/,'').split(',');
+      const t = f[0];
+      if (t !== '88' && acct && acct.pending) {
+        status(acct.pending);
+        acct.pending = null;
+      }
+      requireField(raw.endsWith('/') || t === '16' || (t === '88' && previous === '16'), 'A BAI2 control or summary record is missing its terminator.');
+      requireField(!file.closed && (i > 0 || t === '01'), 'The BAI2 file header or trailer is misplaced.');
+      if (t === '01') {
+        requireField(!i && f[1] && f[2] && f[8] === '2', 'Expected a single BAI version 2 file header.');
+      } else if (t === '02') {
+        requireField(!group && !acct, 'A BAI2 group began before the preceding group ended.');
+        file.groups++;
+        group = {start:i, control:0, accounts:0, currencies:new Set(), currency:f[6] || 'USD', scope:'Group ' + file.groups};
+      } else if (t === '03') {
+        requireField(group && !acct && f[1], 'A BAI2 account record is misplaced or missing its identifier.');
+        const currency = f[2] || group.currency;
+        const scale = scaleFor(currency);
+        group.currencies.add(currency);
+        file.currencies.add(currency);
+        group.accounts++;
+        acct = {scale,start:i,scope:group.scope + ' · ' + f[1] + ' · ' + currency, control:0, status:{}, itemCounts:{}, credits:0, debits:0, creditCount:0, debitCount:0, entries:0};
+        acct.pending = f.slice(3);
+      } else if (t === '16') {
+        requireField(acct && /^\d{3}$/.test(f[1]), 'A BAI2 detail record is missing its account or type.');
+        const n = Number(f[1]);
+        requireField(n >= 100 && n <= 699, 'A proprietary or nonmonetary detail code needs a bank-specific direction.');
+        const amt = integer(f[2]);
+        const offset = 3 + fundsWidth(f,3);
+        requireField(offset <= f.length, 'A BAI2 detail funds distribution is incomplete.');
+        acct.control = add(acct.control,amt);
+        const prop = n < 400 ? 'credits' : 'debits';
+        acct[prop] = add(acct[prop],amt);
+        acct[n < 400 ? 'creditCount' : 'debitCount']++;
+        acct.entries++;
+        row(out,acct.scope,'BAI ' + f[1],f[offset] || f[offset+1] || '',f.slice(offset+2).join(',') || 'Bank movement',asCents(n < 400 ? amt : -amt,acct.scale));
+        detail = out.rows.at(-1);
+      } else if (t === '88') {
+        requireField(acct && ['03','16'].includes(previous), 'An orphan BAI2 continuation needs review.');
+        if (previous === '03') {
+          for (const field of f.slice(1)) acct.pending.push(field);
+        }
+        else {
+          const label = f.slice(1).join(',');
+          detail[3] = detail[3] === 'Bank movement' ? label : detail[3] + ' ' + label;
+        }
+      } else if (t === '49') {
+        requireField(acct && group, 'An account trailer has no open account.');
+        const declared = integer(f[1],true), s = acct.status;
+        monetary(acct.scope,'Account control',declared,acct.control,acct.scale);
+        check(out,acct.scope,'Account records',integer(f[2]),i-acct.start+1,'count');
+        if (acct.entries) {
+          if ('100' in s) monetary(acct.scope,'Total credits',s['100'],acct.credits,acct.scale);
+          if ('400' in s) monetary(acct.scope,'Total debits',s['400'],acct.debits,acct.scale);
+          for (const [code,count] of [['100',acct.creditCount],['400',acct.debitCount]]) {
+            if (code in acct.itemCounts && acct.itemCounts[code] !== count) {
+              check(out,acct.scope,code === '100' ? 'Credit items' : 'Debit items',acct.itemCounts[code],count,'count');
+            }
+          }
+        }
+        if ('010' in s && '015' in s) {
+          const credits = acct.entries ? acct.credits : s['100'] || 0;
+          const debits = acct.entries ? acct.debits : s['400'] || 0;
+          monetary(acct.scope,'Closing ledger',s['015'],add(add(s['010'],credits),-debits),acct.scale);
+        } else issue(out,'NO_BALANCES',acct.scope,'Opening or closing ledger is unavailable.');
+        group.control = add(group.control,declared);
+        acct = null;
+      } else if (t === '98') {
+        requireField(group && !acct && group.accounts, 'An open account or empty group precedes the group trailer.');
+        const declared = integer(f[1],true);
+        trailerControl(group,group.scope,'Group control',declared);
+        check(out,group.scope,'Accounts',integer(f[2]),group.accounts,'count');
+        check(out,group.scope,'Group records',integer(f[3]),i-group.start+1,'count');
+        file.control = add(file.control,declared);
+        group = null;
+      } else if (t === '99') {
+        requireField(!group && file.groups, 'An open or missing group precedes the file trailer.');
+        trailerControl(file,'File','File control',integer(f[1],true));
+        check(out,'File','Groups',integer(f[2]),file.groups,'count');
+        check(out,'File','File records',integer(f[3]),i+1,'count');
+        file.closed = true;
+      } else throw new Error('Unrecognized BAI2 record.');
+      if (t !== '88') previous = t;
+    }
+    requireField(file.closed, 'The BAI2 file trailer is missing.');
+  }
+
+  function validABA(s) {
+    if (!/^\d{9}$/.test(s) || /^0{9}$/.test(s)) return false;
+    const weights = [3,7,1];
+    return Array.from(s).reduce((sum,n,i) => sum + Number(n) * weights[i % 3],0) % 10 === 0;
+  }
+  function parseACH(text, out) {
+    const input = text.replace(/(?:\r?\n)+$/,'');
+    const lines = input.includes('\n') ? input.split(/\r?\n/) : (input.match(/[\s\S]{1,94}/g) || []);
+    const totals = () => ({credit:0, debit:0, hash:0, entries:0});
+    const file = totals(), identifiers = new Set();
+    let batch, preceding, batchCount = 0, closed = false, pads = 0;
+    function route(s, scope, label) {
+      if (!validABA(s)) issue(out,'ABA',scope,label + ' failed its ABA check digit.');
+    }
+    function controls(line, scope, amounts, fields) {
+      for (const [label,prop,unit,from,to] of fields) {
+        check(out,scope,label,integer(line.slice(from,to)),amounts[prop],unit);
+      }
+    }
+    const batchFields = [
+      ['Entry and addenda count','entries','count',4,10], ['Entry hash','hash','hash',10,20],
+      ['Batch debits','debit','cents',20,32], ['Batch credits','credit','cents',32,44]
+    ];
+    const fileFields = [
+      ['Entry and addenda count','entries','count',13,21], ['Entry hash','hash','hash',21,31],
+      ['File debits','debit','cents',31,43], ['File credits','credit','cents',43,55]
+    ];
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i];
+      requireField(l.length === 94 && /^[ -~]+$/.test(l), 'Each ACH record must contain exactly 94 ASCII characters, including field padding.');
+      const t = l[0];
+      if (t !== '7' && preceding) {
+        if (preceding.seen !== preceding.count) issue(out,'ADDENDA',batch.scope,'The entry addenda count does not match its detail record.');
+        preceding = null;
+      }
+      if (/^9{94}$/.test(l)) {
+        requireField(closed, 'An ACH padding record precedes the file trailer.');
+        pads++;
+        continue;
+      }
+      requireField(!closed && (i || t === '1'), 'An ACH record is out of sequence.');
+      if (t === '1') {
+        requireField(!i && l.startsWith('101') && l.slice(34,40) === '094101', 'Invalid ACH file header or blocking factor.');
+        route(l.slice(3,13).trim(),'File','Destination routing number');
+        if (l[13] === ' ') route(l.slice(14,23),'File','Origin routing number');
+      } else if (t === '5') {
+        requireField(!batch && /^(200|220|225)$/.test(l.slice(1,4)), 'Invalid or nested ACH batch header.');
+        requireField(/^(PPD|CCD|WEB|TEL|CTX)$/.test(l.slice(50,53)), 'Unsupported ACH entry class. Supported domestic classes are PPD, CCD, CTX, WEB and TEL.');
+        const number = l.slice(87,94);
+        requireField(/^\d{7}$/.test(number) && /^\d{8}$/.test(l.slice(79,87)), 'Invalid batch identifier or originating DFI.');
+        batch = Object.assign(totals(),{number, sec:l.slice(50,53), class:l.slice(1,4), company:l.slice(40,50), dfi:l.slice(79,87), scope:'Batch ' + number, previousTrace:''});
+        batchCount++;
+      } else if (t === '6') {
+        requireField(batch, 'An ACH entry has no open batch.');
+        const code = Number(l.slice(1,3));
+        const credit = [22,23,24,32,33,34,52,53,54].includes(code);
+        requireField(credit || [27,28,29,37,38,39,55].includes(code), 'An ACH transaction code needs review.');
+        const amount = integer(l.slice(29,39)), trace = l.slice(79,94);
+        route(l.slice(3,12),batch.scope,'Receiving routing number');
+        requireField(/^\d{15}$/.test(trace) && trace.startsWith(batch.dfi), 'An entry trace has an invalid origin or length.');
+        if (identifiers.has(trace) || (batch.previousTrace && batch.previousTrace >= trace)) issue(out,'TRACE',batch.scope,'A trace number repeats or is out of ascending order.');
+        identifiers.add(trace);
+        batch.previousTrace = trace;
+        if ((credit && batch.class === '225') || (!credit && batch.class === '220')) issue(out,'SERVICE_CLASS',batch.scope,'Entry direction conflicts with its batch service class.');
+        if (![22,27,32,37,52,55].includes(code) && amount) issue(out,'ZERO_ENTRY',batch.scope,'A prenote or zero-dollar entry contains a payment amount.');
+        requireField(/[01]/.test(l[78]), 'Invalid addenda indicator.');
+        const count = batch.sec === 'CTX' ? integer(l.slice(54,58)) : Number(l[78]);
+        if ((count > 0) !== (l[78] === '1')) issue(out,'ADDENDA',batch.scope,'The CTX count conflicts with the addenda indicator.');
+        preceding = {count, seen:0, trace};
+        const p = credit ? 'credit' : 'debit';
+        batch[p] = add(batch[p],amount);
+        batch.entries++;
+        batch.hash = (batch.hash + integer(l.slice(3,11))) % 1e10;
+        row(out,batch.scope,credit ? 'ACH credit' : 'ACH debit',trace,l.slice(batch.sec === 'CTX' ? 58 : 54,76).trim() || batch.sec,credit ? amount : -amount);
+      } else if (t === '7') {
+        requireField(batch && preceding && l.slice(1,3) === '05','An orphan or unsupported ACH addenda type needs review.');
+        preceding.seen++;
+        if (l.slice(87,94) !== preceding.trace.slice(-7) || integer(l.slice(83,87)) !== preceding.seen) issue(out,'ADDENDA',batch.scope,'Addenda sequence does not match its entry.');
+        batch.entries++;
+      } else if (t === '8') {
+        requireField(batch && batch.entries, 'An ACH batch trailer has no entries.');
+        requireField(l.slice(1,4) === batch.class && l.slice(44,54) === batch.company && l.slice(79,87) === batch.dfi && l.slice(87,94) === batch.number, 'ACH batch header and trailer identifiers differ.');
+        controls(l,batch.scope,batch,batchFields);
+        for (const key of ['entries','debit','credit']) file[key] = add(file[key],batch[key]);
+        file.hash = (file.hash + batch.hash) % 1e10;
+        batch = null;
+      } else if (t === '9') {
+        requireField(!batch && batchCount, 'An open or missing ACH batch precedes the file trailer.');
+        controls(l,'File',file,fileFields);
+        check(out,'File','Batches',integer(l.slice(1,7)),batchCount,'count');
+        check(out,'File','Blocks of ten records',integer(l.slice(7,13)),Math.ceil(lines.length / 10),'count');
+        closed = true;
+      } else throw new Error('Unrecognized ACH record.');
+    }
+    requireField(closed, 'The ACH file trailer is missing.');
+    if (lines.length % 10 || pads >= 10) issue(out,'BLOCK_PADDING','File','File padding must complete the last block of ten records.');
+  }
+
+  const api = {create, issue, check, row, decimal, add};
+  function reconcile(text, format = 'auto') {
+    let out = create('UNKNOWN');
+    try {
+      requireField(typeof text === 'string' && text.trim(), 'Paste a bank statement or an 835 remittance first.');
+      text = text.replace(/^\uFEFF/,'').replace(/\r(?!\n)/g,'\n');
+      const first = text.trimStart();
+      let chosen = String(format).trim().toUpperCase();
+      if (chosen === 'AUTO') {
+        if (/^01,/.test(first)) chosen = 'BAI2';
+        else if (/^(?::20:|\{[14]:)/.test(first)) chosen = 'MT940';
+        else if (/^101/.test(first)) chosen = 'ACH';
+        else if (/^(?:ISA|GS|ST|BPR|CLP|SVC|CAS|PLB)[^a-zA-Z0-9]/.test(first)) chosen = '835';
+      }
+      if (chosen === 'NACHA') chosen = 'ACH';
+      requireField(['BAI2','MT940','ACH','835'].includes(chosen), 'Could not identify the statement format.');
+      out = create(chosen);
+      if (chosen === 'BAI2') parseBAI(text,out);
+      if (chosen === 'MT940') parseMT(text,out);
+      if (chosen === 'ACH') parseACH(text,out);
+      if (chosen === '835') out = get835().parse835(text,api);
+    } catch (error) {
+      issue(out,'INPUT','File',error.message || 'The input could not be read.');
+    }
+    return finish(out);
+  }
+  return {reconcile, validABA, decimal};
+});
+
+</script>
+<script>
+// Fictional local examples; no routing query or external lookup is performed.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./sample835.js'));
+  else root.ReconcileSamples = factory(root.ReconcileSample835);
+})(globalThis, function (sample835) {
+  const BAI2 = [
+    '01,NORTHBANK,LEDGER,261130,1630,01,,,2/',
+    '02,LEDGER,NORTHBANK,1,261130,1630,USD,2/',
+    '03,OPERATING-04,USD,010,1248000,,,015,1352425,,/',
+    '88,100,112425,3,,400,8000,1,/',
+    '16,195,23625,,ALD-103,,Alder Health/',
+    '16,195,10580,,BIR-211,,Birch Health/',
+    '16,195,78220,,INV-640,,Harbor Print/',
+    '16,495,8000,,OPS-018,,Courier settlement/',
+    '49,2841275,7/',
+    '98,2841275,1,9/',
+    '99,2841275,1,11/'
+  ].join('\n');
+  const MT940 = [
+    ':20:NOV30-OPERATING', ':25:OPERATING-04', ':28C:117/1', ':60F:C261129USD12480,00',
+    ':61:2611301130C236,25NTRFALD-103', ':86:Alder Health',
+    ':61:2611301130C105,80NTRFBIR-211', ':86:Birch Health',
+    ':61:2611301130C782,20NTRFINV-640', ':86:Harbor Print',
+    ':61:2611301130D80,00NTRFOPS-018', ':86:Courier settlement',
+    ':62F:C261130USD13524,25'
+  ].join('\n');
+  function achSample() {
+    const pad = (v,len) => String(v).padStart(len,'0');
+    const text = (v,len) => v.padEnd(len,' ');
+    const amount = (v,len=12) => pad(v,len);
+    const company = '1234567890', dfi = '02100002', number = '0000001';
+    const records = [
+      '101 021000021 0110000152611301630A094101' + text('NORTH BANK',23) + text('PAPER LEDGER',23) + 'NOV30   ',
+      '5200' + text('PAPER LEDGER',16) + text('',20) + company + 'CCD' + text('SETTLEMENT',10) + 'NOV 30' + '261130' + '   1' + dfi + number
+    ];
+    function entry(code,routing,cents,name,seq) {
+      return '6' + code + routing + text('SAMPLE' + seq,17) + amount(cents,10) + text('INV-' + seq,15) + text(name,22) + '  0' + dfi + pad(seq,7);
+    }
+    records.push(entry('22','021000021',23625,'ALDER HEALTH',1),entry('27','011000015',8000,'COURIER SETTLEMENT',2));
+    const hash = pad(2100002 + 1100001,10);
+    records.push('8200' + '000002' + hash + amount(8000) + amount(23625) + company + text('',25) + dfi + number);
+    records.push('9' + '00000100000100000002' + hash + amount(8000) + amount(23625) + text('',39));
+    while (records.length % 10) records.push('9'.repeat(94));
+    return records.join('\n');
+  }
+  return {BAI2, MT940, ACH:achSample(), '835':sample835};
+});
+
+</script>
+<script>
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.FolioHost = api;
+})(globalThis, function () {
+  'use strict';
+  function workbook(report, id) {
+    if (!/^[a-f0-9]{12}$/.test(id)) throw Error('Invalid review identifier.');
+    return {id, summary:report.summary, entries:report.rows};
+  }
+  function matrix(data, width = data?.[0]?.length) {
+    if (!Array.isArray(data) || !data.length || data.length > 100000 || !width ||
+        data.some(row=>!Array.isArray(row) || row.length!==width)) throw Error('Invalid worksheet dimensions.');
+    return data.map(row=>row.map(value=>{
+      if (typeof value === 'number') {
+        if (!Number.isSafeInteger(value)) throw Error('A cell exceeds the integer range.');
+        return Math.abs(value) > 999999999999999 ? String(value) : value;
+      }
+      if (typeof value !== 'string' || value.length > 32766) throw Error('Unsupported cell value.');
+      return /^[\s\uFEFF]*[=@+\-']/.test(value) ? "'"+value : value;
+    }));
+  }
+  async function excel(host, payload) {
+    if (!payload || !/^[a-f0-9]{12}$/.test(payload.id)) throw Error('Invalid review identifier.');
+    const tables=[matrix(payload.summary,7),matrix(payload.entries,6)];
+    return host.run(async context=>{
+      const sheets=context.workbook.worksheets;
+      const names=['Summary '+payload.id,'Entries '+payload.id];
+      const matches=names.map(name=>sheets.getItemOrNullObject(name));
+      matches.forEach(s=>s.load('isNullObject'));
+      await context.sync();
+      if (matches.some(s=>!s.isNullObject)) throw Error('Sheet names are already in use for this review. See the workbook.');
+      const created=[];
+      try {
+        // Obtain host-assigned IDs before using any user-visible names.
+        for (const name of names) {
+          const sheet=sheets.add();
+          sheet.load('id');
+          await context.sync();
+          created.push(sheet.id);
+          sheet.name=name;
+        }
+        for (let i=0;i<created.length;i++) {
+          const sheet=sheets.getItem(created[i]), values=tables[i];
+          const range=sheet.getRangeByIndexes(0,0,values.length,values[0].length);
+          range.numberFormat=values.map(row=>row.map(v=>typeof v==='string'?'@':'0'));
+          range.values=values;
+          sheet.getRangeByIndexes(0,0,1,values[0].length).format.font.bold=true;
+        }
+        await context.sync();
+      } catch(error) {
+        try {
+          created.forEach(id=>sheets.getItem(id).delete());
+          await context.sync();
+        } catch { throw Error('Write interrupted. Check the workbook for partially created sheets before retrying.') }
+        throw error;
+      }
+      return names;
+    });
+  }
+  function google(runner,payload) {
+    return new Promise((resolve,reject)=>
+      runner.withSuccessHandler(resolve).withFailureHandler(reject).writeReview(payload));
+  }
+  return {workbook,excel,google,matrix};
+});
+
+
+</script>
+<script>
+(() => {
+  const $=id=>document.getElementById(id);
+  const keys=['entries','controls','exceptions'];
+  const sample=window.ReconcileSamples;
+  const googleHost=!!window.google?.script?.run;
+  const officeHost=!!$('office-runtime');
+  let officeReady=false, busy=false, exported=false, report=null, tab='entries', limit=7, reviewId='';
+  const number=new Intl.NumberFormat('en-US');
+  function decimal(cents) {
+    const digits=String(Math.abs(cents)).padStart(3,'0');
+    return (cents<0?'−':'')+digits.slice(0,-2).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'.'+digits.slice(-2);
+  }
+  const cell=(parent,tag,cls,text)=>{
+    const el=document.createElement(tag); if(cls)el.className=cls; el.textContent=text??''; parent.append(el); return el;
+  };
+  function setOrigin(value) { $('origin').textContent=value }
+  function inputSize() { $('bytes').textContent=number.format(new TextEncoder().encode($('input').value).length)+' bytes' }
+  function reset() {
+    report=null; exported=false; $('message').textContent=''; inputSize(); render();
+  }
+  function run() {
+    report=window.ReconcileCore.reconcile($('input').value,$('format').value);
+    reviewId=Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>n.toString(16).padStart(2,'0')).join('');
+    tab=report.balanced?'entries':'exceptions'; limit=7; exported=false;
+    $('message').textContent=''; render();
+  }
+  function loadSample() {
+    $('input').value=sample[$('format').value==='auto'?'BAI2':$('format').value];
+    setOrigin('Sample file'); inputSize(); run();
+  }
+  function enableExport() {
+    const any=report && (report.rows.length>1 || report.summary.length>1);
+    $('export').disabled=!any || busy || exported || (officeHost && !officeReady);
+  }
+  function render() {
+    const b=$('state');
+    b.className='state '+(!report?'pending':report.balanced?'':'review');
+    b.textContent=!report?'Awaiting review':report.balanced?'Controls passed':'Review required';
+    $('detected').textContent=report?.format==='UNKNOWN'?'':report?.format||'';
+    $('catalog').hidden=!(report?.format==='835' || $('format').value==='835');
+    const counts=report?[report.rows.length-1,report.summary.length-1,report.issues.length]:[0,0,0];
+    keys.forEach((k,i)=>{ $(k).querySelector('span').textContent=counts[i];$(k).setAttribute('aria-pressed',String(k===tab)) });
+    $('export').textContent=exported?(officeHost||googleHost?'Written to workbook':'Downloaded'):officeHost||googleHost?'Write two sheets':'Download audit';
+    $('export-help').textContent=officeHost||googleHost?'Creates two new worksheet tabs.':'JSON · Summary and entries';
+    enableExport();
+    const panel=$('results'); panel.replaceChildren();
+    if (!report) { cell(panel,'p','empty','Review the current input to see its entries and controls.');return }
+    if (tab==='exceptions') {
+      if (!report.issues.length) cell(panel,'p','empty','No exceptions in this review.');
+      for (const it of report.issues.slice(0,limit)) {
+        const row=cell(panel,'div','issue');cell(row,'strong','',it.message);
+        cell(row,'span','sub',it.scope+(it.deltaCents===undefined?'':' · Difference '+decimal(it.deltaCents)));
+      }
+    } else {
+      const entries=tab==='entries';
+      const labels=cell(panel,'div','entry tlabels');
+      cell(labels,'span','',entries?'Entry / Reference':'Control / Scope');cell(labels,'span','num',entries?'Amount':'Observed');cell(labels,'span','num','Audit');
+      const data=entries?report.rows:report.summary;
+      if(data.length<2)cell(panel,'p','empty','No entries were parsed.');
+      for (const row of data.slice(1,limit+1)) {
+        const el=cell(panel,'div','entry'), ident=cell(el,'div','cell');
+        cell(ident,'strong','',entries?row[3]||row[1]:row[1]);
+        cell(ident,'span','sub',entries?row[2]||row[0]:row[0]);
+        const value=entries?row[4]:row[3];
+        const amount=cell(el,'div','num',typeof value==='number'?(entries||row[5]==='cents'?decimal(value):number.format(value)):'—');
+        const status=entries?row[5]:row[6];
+        if(!entries && status==='Review' && row[2]!=='')
+          cell(amount,'span','sub','Expected '+(row[5]==='cents'?decimal(row[2]):number.format(row[2])));
+        cell(el,'span','flag'+(status==='Pass'?'':' problem'),status);
+      }
+    }
+    if(counts[keys.indexOf(tab)]>limit) {
+      const btn=cell(panel,'button','more','Show more');btn.onclick=()=>{limit+=25;render()};
+    }
+  }
+  function download(payload) {
+    const file=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(file),anchor=document.createElement('a');
+    anchor.download='folio-'+payload.id+'.json';anchor.href=url;anchor.click();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  $('export').onclick=async()=>{
+    if(!report||busy||exported) return;
+    const payload=FolioHost.workbook(report,reviewId), id=reviewId;
+    busy=true;enableExport();
+    try {
+      const names=googleHost?await FolioHost.google(google.script.run,payload):officeHost?await FolioHost.excel(Excel,payload):download(payload);
+      if(id===reviewId && report){exported=true;$('message').textContent=names?'Created '+names.join(' and ')+'.':'Audit saved as JSON.'}
+    } catch(e){$('message').textContent='Export failed. '+(e.message||String(e))}
+    finally {busy=false;render()}
+  };
+  $('input').oninput=()=>{setOrigin('Pasted text');reset()};
+  $('format').onchange=reset;
+  $('sample').onclick=loadSample;
+  $('run').onclick=run;
+  $('clear').onclick=()=>{$('input').value='';setOrigin('');reset();$('input').focus()};
+  keys.forEach(k=>$(k).onclick=()=>{tab=k;limit=7;render()});
+  $('catalog-file').onchange=async event=>{
+    const file=event.target.files[0];if(!file)return;
+    try{
+      if(file.size>2000000)throw Error('Choose a catalog smaller than 2 MB.');
+      Reconcile835.setCodeCatalog(JSON.parse(await file.text()));
+      $('catalog-status').textContent='Session catalog loaded.';run();
+    }catch(e){$('catalog-status').textContent='Catalog rejected. '+e.message}
+    event.target.value='';
+  };
+  $('catalog-reset').onclick=()=>{Reconcile835.setCodeCatalog(null);$('catalog-status').textContent='Built-in codes in use.';run()};
+  if(googleHost) $('edition').textContent='Google Sheets';
+  if(officeHost) {
+    $('edition').textContent='Excel · Connecting';
+    const initialize=()=>{window.Office?.onReady(info=>{
+      if(info.host===Office.HostType.Excel){officeReady=true;$('edition').textContent='Excel workbook';enableExport()}
+    })};
+    if(window.Office)initialize();else $('office-runtime').addEventListener('load',initialize);
+    $('office-runtime').addEventListener('error',()=>{$('edition').textContent='Excel runtime unavailable'});
+  }
+  loadSample();
+})();
+
+
+</script></body></html>
+
