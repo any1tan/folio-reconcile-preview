@@ -55,3 +55,11 @@ npm run build # Rebuild standalone taskpane.html from src/
 ## License
 
 [MIT](LICENSE)
+
+## Production Browser Workbenches, Batch CLIs & US Mac App Store Companions
+
+| Financial Format | Browser Workbench ($0 Local) | Pro Batch / Native macOS App |
+| --- | --- | --- |
+| **SWIFT ISO 15022 MT940 (`.sta`, `.940`)** | [mt940viewer.com](https://mt940viewer.com/) | [Offline Node.js Treasury Batch CLI ($19 once)](https://mt940viewer.com/pricing/) |
+| **PDF / CSV / OFX Bank Statements** | [mt940viewer.com/mt940-to-csv-excel/](https://mt940viewer.com/mt940-to-csv-excel/) | [LedgerLocal on US Mac App Store (`id6841832311`)](https://apps.apple.com/us/app/ledgerlocal-bank-statements/id6841832311?mt=12) |
+| **ANSI X12 835 Healthcare ERA** | [era835viewer.com](https://era835viewer.com/) | [15-Batch Web Pack ($29)](https://era835viewer.com/pricing) · [ERA835Desk on US Mac App Store (`id6841830911`)](https://apps.apple.com/us/app/era835desk-remittance-review/id6841830911?mt=12) |
