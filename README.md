@@ -5,6 +5,17 @@
 
 Offline **BAI2, MT940, ACH/NACHA, and X12 835** statement reconciliation workspace and developer sideload kit for **Google Sheets** and **Microsoft Excel**. Checks file controls, transaction totals, and exceptions in integer cents — with zero uploads and zero external API calls.
 
+## Open-Core (MIT Free) vs. Offline Treasury & Remittance Studio Pro (`$19` One-Time Instant ZIP)
+
+| Edition & Capability | Open-Core MIT (This Repo — `$0`) | `$19` Offline Studio Pro Bundles (One-Time Instant `.ZIP`) |
+| --- | --- | --- |
+| Single-paste `BAI2`, `MT940`, `ACH/NACHA` & `X12 835` integer-cent control checker for Google Sheets & Excel (`taskpane.html`) | Included (`MIT`) | Included (`MIT`) |
+| SWIFT `MT940`/`MT942` & `camt.053` offline HTML5 reconciler + QuickBooks `.QBO` / Xero / CSV batch exporter + MV3 + CLI | — | **[SwiftLedger MT940 Studio Pro (`$19`)](https://ko-fi.com/s/35bd63264a)** · **[SepaPulse ISO 20022 Studio Pro (`$19`)](https://ko-fi.com/s/7deb944a03)** |
+| HIPAA `005010X221A1` `ERA 835` 4/5/6-week EFT calendar, signed `PLB` reconciler & CMS CARC/RARC appeal studio + MV3 + CLI | — | **[RemitDesk 835 Studio Pro (`$19`)](https://ko-fi.com/s/fec410639a)** |
+| Checkout & Terms | Free (`git clone`) | **[`$19` SwiftLedger](https://ko-fi.com/s/35bd63264a)** · **[`$19` SepaPulse](https://ko-fi.com/s/7deb944a03)** · **[`$19` RemitDesk 835](https://ko-fi.com/s/fec410639a)** (No Subscription) |
+
+> **Direct `$19` Instant Checkouts:** **[SwiftLedger MT940 Studio Pro (`$19`)](https://ko-fi.com/s/35bd63264a)** · **[SepaPulse Treasury Studio Pro (`$19`)](https://ko-fi.com/s/7deb944a03)** · **[RemitDesk 835 Studio Pro (`$19`)](https://ko-fi.com/s/fec410639a)** · Storefront: **[ko-fi.com/1tanany/shop](https://ko-fi.com/1tanany/shop)**
+
 ![Folio Reconcile taskpane workspace](docs/taskpane-desktop.png)
 
 ## Quick Start
